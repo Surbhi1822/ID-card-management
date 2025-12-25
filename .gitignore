@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# environment files
+.env
+.env.*
+
+# deployment configs
+sftp.json
+
+# build outputs
+dist/
+build/
+
+# OS / editor
+.vscode/
+.DS_Store

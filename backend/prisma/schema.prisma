@@ -1,0 +1,43 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String          @id @default(uuid())
+  name      String
+  email     String          @unique
+  password  String
+  role      Role            @default(EMPLOYEE)
+  requests  IdCardRequest[]
+  createdAt DateTime        @default(now())
+}
+
+model IdCardRequest {
+  id             String   @id @default(uuid())
+  patientName    String
+  patientId      String
+  phoneNumber    String
+  address        String
+  wardNo         String
+  medicalOfficer String
+  status         Status   @default(PENDING)
+  user           User     @relation(fields: [userId], references: [id])
+  userId         String
+  createdAt      DateTime @default(now())
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
